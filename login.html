@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - CineStar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-box">
+    <h1>CineStar</h1>
+    <p>Entre ou faça seu cadastro</p>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="entrar()">Entrar</button>
+    <button class="btn-cadastro" onclick="cadastrar()">Cadastrar</button>
+
+    <p id="aviso"></p>
+  </div>
+
+  <script>
+    function cadastrar() {
+      var usuario = document.getElementById("usuario").value;
+      var senha = document.getElementById("senha").value;
+
+      if (usuario == "" || senha == "") {
+        document.getElementById("aviso").innerHTML = "Preencha todos os campos";
+      } else {
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("senha", senha);
+        document.getElementById("aviso").innerHTML = "Cadastro feito com sucesso";
+      }
+    }
+
+    function entrar() {
+      var usuario = document.getElementById("usuario").value;
+      var senha = document.getElementById("senha").value;
+
+      if (usuario == localStorage.getItem("usuario") && senha == localStorage.getItem("senha")) {
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("aviso").innerHTML = "Usuário ou senha incorretos";
+      }
+    }
+  </script>
+
+</body>
+</html>
